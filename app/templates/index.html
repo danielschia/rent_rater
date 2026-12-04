@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rent Rater | Faixa de aluguel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <header>
+            <p class="eyebrow">Rent Rater</p>
+            <h1>Classificar faixa de aluguel</h1>
+            <p>Informe as características do imóvel para estimar se o aluguel é barato, médio ou caro.</p>
+        </header>
+
+        {% if errors %}
+        <section class="errors" role="alert">
+            <h2>Revise os dados informados</h2>
+            <ul>
+                {% for error in errors %}
+                <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        </section>
+        {% endif %}
+
+        <form action="/predict" method="post" class="rent-form">
+            <label>
+                Cidade
+                <select name="city" required>
+                    {% for city in config.CITY_OPTIONS %}
+                    <option value="{{ city }}">{{ city }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+
+            <label>
+                Área (m²)
+                <input name="area" type="number" min="11" max="1000" value="70" required>
+            </label>
+
+            <label>
+                Quartos
+                <input name="rooms" type="number" min="1" max="13" value="2" required>
+            </label>
+
+            <label>
+                Banheiros
+                <input name="bathroom" type="number" min="1" max="10" value="1" required>
+            </label>
+
+            <label>
+                Vagas de garagem
+                <input name="parking spaces" type="number" min="0" max="12" value="1" required>
+            </label>
+
+            <label>
+                Andar (0 para casa)
+                <input name="floor" type="number" min="0" max="60" value="0" required>
+            </label>
+
+            <label>
+                Aceita animais?
+                <select name="animal" required>
+                    <option value="acept">Sim</option>
+                    <option value="not acept">Não</option>
+                </select>
+            </label>
+
+            <label>
+                Imóvel mobiliado?
+                <select name="furniture" required>
+                    <option value="not furnished">Não</option>
+                    <option value="furnished">Sim</option>
+                </select>
+            </label>
+
+            <button type="submit">Classificar aluguel</button>
+        </form>
+
+        {% if prediction %}
+        <section class="result {{ prediction }}" aria-live="polite">
+            <h2>Faixa prevista: {{ prediction_label }}</h2>
+            <p class="estimate">
+                Valor estimado do aluguel: <strong>{{ estimated_rent }}</strong>
+            </p>
+            <p class="estimate-note">
+                Estimativa baseada na mediana dos imóveis da faixa prevista no dataset.
+                Não representa uma avaliação exata do imóvel.
+            </p>
+        </section>
+        {% endif %}
+    </main>
+</body>
+</html>
