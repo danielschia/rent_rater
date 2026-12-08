@@ -16,13 +16,27 @@ O dataset Brazilian Houses to Rent contém anúncios de cinco cidades: Belo Hori
 - `tests/test_app.py`: testes do formulário, predição e validação.
 - `tests/test_model_performance.py`: teste de desempenho no holdout.
 - `houses_to_rent.csv`: dataset utilizado no treinamento e no teste.
+- `notebooks/mvp_aluguel_completo.ipynb`: notebook completo do modelo de machine learning.
+- `notebooks/celulas_finais.md`: células finais separadas para colar no Colab.
+- `notebooks/celulas_finais.py`: código das células finais separadas.
+
+## Notebook no Colab
+
+O notebook completo pode ser aberto diretamente no Google Colab após a publicação
+deste repositório:
+
+https://colab.research.google.com/github/danielschia/rent_rater/blob/main/notebooks/mvp_aluguel_completo.ipynb
+
+O arquivo `notebooks/celulas_finais.md` contém apenas as células acrescentadas
+à versão anterior, caso você prefira atualizar o Colab original manualmente.
 
 ## Como executar
 
 Requisito: Python 3.12. As dependências foram testadas nessa versão.
 
 ```bash
-cd /Users/danielschiavoni/projects/rent_rater
+git clone https://github.com/danielschia/rent_rater.git
+cd rent_rater
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
