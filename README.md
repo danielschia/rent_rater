@@ -82,7 +82,7 @@ O teste de desempenho reproduz a limpeza e o holdout do notebook (`test_size=0.2
 - acurácia de pelo menos 65%;
 - F1 macro de pelo menos 65%.
 
-Na execução local, o modelo atual obteve aproximadamente **69,86% de acurácia** e **69,65% de F1 macro** nas 2.137 amostras de teste. Os thresholds ficam bem acima do baseline de uma classe majoritária, próximo de 33% nesse conjunto balanceado. Se um modelo substituto ficar abaixo de um dos limites, o PyTest falha e sinaliza que ele não deve ser implantado.
+Na execução local, o modelo atual obteve aproximadamente **70,10% de acurácia** e **69,91% de F1 macro** nas 2.137 amostras de teste. O modelo foi selecionado por validação cruzada e usa SVM padronizado com `C=10` e `gamma=0.1`. Os thresholds ficam bem acima do baseline de uma classe majoritária, próximo de 33% nesse conjunto balanceado. Se um modelo substituto ficar abaixo de um dos limites, o PyTest falha e sinaliza que ele não deve ser implantado.
 
 ## Compatibilidade do modelo
 
